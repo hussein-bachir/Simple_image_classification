@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Person Classifier</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./dropzone.min.css">
+    <link rel="stylesheet" href="./app.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-running me-2"></i>Sports Person Classifier
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <!-- Player Cards Section -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4 col-lg-2">
+                <div class="card player-card h-100" data-player="cristiano_ronaldo">
+                    <div class="card-img-container">
+                        <img class="card-img-top" src="./images/cristiano.jpg" alt="Cristiano Ronaldo">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Cristiano Ronaldo</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="card player-card h-100" data-player="lebron_james">
+                    <div class="card-img-container">
+                        <img class="card-img-top" src="./images/LeBron.jpg" alt="LeBron James">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">LeBron James</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="card player-card h-100" data-player="lionel_messi">
+                    <div class="card-img-container">
+                        <img class="card-img-top" src="./images/Messi.jpg" alt="Lionel Messi">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Lionel Messi</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="card player-card h-100" data-player="novak_djokovic">
+                    <div class="card-img-container">
+                        <img class="card-img-top" src="./images/Djokovic.jpg" alt="Novak Djokovic">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Novak Djokovic</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-2">
+                <div class="card player-card h-100" data-player="paolo_maldini">
+                    <div class="card-img-container">
+                        <img class="card-img-top" src="./images/maldini.jpg" alt="Paolo Maldini">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Paolo Maldini</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload and Results Section -->
+        <div class="row g-4">
+            <!-- Upload Section -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-cloud-upload-alt me-2"></i>Upload Image</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="/file-upload" class="dropzone" id="dropzone">
+                            <div class="dz-message needsclick text-center py-5">
+                                <i class="fas fa-file-image display-4 text-muted mb-3"></i>
+                                <h5>Drop image here or click to browse</h5>
+                                <span class="text-muted">Supports JPG, PNG</span>
+                            </div>
+                        </form>
+                        <div class="d-grid mt-3">
+                            <button id="submitBtn" type="button" class="btn btn-success btn-lg">
+                                <i class="fas fa-search me-2"></i>Classify Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Classification Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-danger d-none" id="error">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <strong>Classification Failed:</strong> Could not detect a face with two clear eyes.
+                        </div>
+
+                        <div id="resultHolder" class="text-center mb-4 d-none">
+                            <h4 class="mb-3">Identified As:</h4>
+                            <div class="identified-player">
+                                <img id="resultImage" class="img-thumbnail mb-3" width="200">
+                                <h3 id="resultName" class="text-success"></h3>
+                                <p class="text-muted">Confidence: <span id="resultConfidence" class="fw-bold"></span></p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="classTable">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Player</th>
+                                        <th class="text-end">Probability</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cristiano Ronaldo</td>
+                                        <td class="text-end" id="score_cristiano_ronaldo">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>LeBron James</td>
+                                        <td class="text-end" id="score_lebron_james">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lionel Messi</td>
+                                        <td class="text-end" id="score_lionel_messi">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Novak Djokovic</td>
+                                        <td class="text-end" id="score_novak_djokovic">-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Paolo Maldini</td>
+                                        <td class="text-end" id="score_paolo_maldini">-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./dropzone.min.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
